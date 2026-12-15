@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Film Library</string>
+    <string name="creador">Created by María</string>
+    <string name="btnSitioWeb">Go To WebSite</string>
+    <string name="btnSoporte">Get Support</string>
+    <string name="btnVolver">Go Back</string>
+    <string name="funcionalidad_no_implementada">Feature not implemented</string>
+</resources>

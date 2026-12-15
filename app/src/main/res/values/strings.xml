@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Filmoteca</string>
+    <string name="creador">Creada por María</string>
+    <string name="btnSitioWeb">Ir al sitio web</string>
+    <string name="btnSoporte">Obtener soporte</string>
+    <string name="btnVolver">Volver</string>
+    <string name="funcionalidad_no_implementada">"Funcionalidad sin implementar</string>
 </resources>
