@@ -6,4 +6,14 @@
     <string name="btnVolver">Go Back</string>
     <string name="funcionalidad_no_implementada">Feature not implemented</string>
     <string name="incidencia_con_filmoteca">Issue with Film Library</string>
+    <string name="btnPeliculaA">Ver película A</string>
+    <string name="btnPeliculaB">Ver película B</string>
+    <string name="acercaDe">About</string>
+    <string name="peliculaRelacionada">Watch Related Film</string>
+    <string name="editarPelicula">Edit Film</string>
+    <string name="volverPrincipal">Back to Main</string>
+    <string name="datosPelicula">Film Data</string>
+    <string name="editandoPelicula">Editing Film</string>
+    <string name="guardar">Save</string>
+    <string name="cancelar">Cancel</string>
 </resources>

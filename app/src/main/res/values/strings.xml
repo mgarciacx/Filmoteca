@@ -6,4 +6,14 @@
     <string name="btnVolver">Volver</string>
     <string name="funcionalidad_no_implementada">"Funcionalidad sin implementar</string>
     <string name="incidencia_con_filmoteca">Incidencia con Filmoteca</string>
+    <string name="btnPeliculaA">Ver película A</string>
+    <string name="btnPeliculaB">Ver película B</string>
+    <string name="acercaDe">Acerca de</string>
+    <string name="peliculaRelacionada">Ver película relacionada</string>
+    <string name="editarPelicula">Editar película</string>
+    <string name="volverPrincipal">Volver a la principal</string>
+    <string name="datosPelicula">Datos de la pelicula</string>
+    <string name="editandoPelicula">Editando Película</string>
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
 </resources>
