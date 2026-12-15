@@ -5,4 +5,5 @@
     <string name="btnSoporte">Obtener soporte</string>
     <string name="btnVolver">Volver</string>
     <string name="funcionalidad_no_implementada">"Funcionalidad sin implementar</string>
+    <string name="incidencia_con_filmoteca">Incidencia con Filmoteca</string>
 </resources>

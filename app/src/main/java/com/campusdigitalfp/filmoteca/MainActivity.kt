@@ -2,6 +2,8 @@ package com.campusdigitalfp.filmoteca
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -50,7 +52,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AboutScreen() {
     val context= LocalContext.current
-    val string = stringResource(R.string.funcionalidad_no_implementada)
+    val funcionalidad: String = stringResource(R.string.funcionalidad_no_implementada)
+    val url = "https://www.filmaffinity.com/es/main.html"
+    val email ="mgarciacx@fpvirtualaragon.es"
+
     Column(
         Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(8.dp,Alignment.CenterVertically),
@@ -66,10 +71,10 @@ fun AboutScreen() {
                 text = stringResource(R.string.creador)
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                Button(onClick = {showToast(context, string)}) { Text(stringResource(R.string.btnSitioWeb)) }
-                Button(onClick = {showToast(context, string)}) { Text(stringResource(R.string.btnSoporte)) }
+                Button(onClick = {abrirPaginaWeb(url, context)}) { Text(stringResource(R.string.btnSitioWeb)) }
+                Button(onClick = {mandarEmail(context, email, context.getString(R.string.incidencia_con_filmoteca))}) { Text(stringResource(R.string.btnSoporte)) }
             }
-            Button(onClick = {showToast(context, string)}) { Text(stringResource(R.string.btnVolver)) }
+            Button(onClick = {showToast(context, funcionalidad)}) { Text(stringResource(R.string.btnVolver)) }
 
 
     }
@@ -77,6 +82,19 @@ fun AboutScreen() {
 
 fun showToast(context: Context, message: String){
     Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+}
+fun abrirPaginaWeb(url: String, context: Context){
+    val intent = Intent(Intent.ACTION_VIEW).apply{
+        data = Uri.parse(url)
+    }
+    context.startActivity(intent)
+}
+fun mandarEmail(context: Context, email: String, asunto: String){
+    val intent =Intent(Intent.ACTION_SENDTO).apply {
+        data= Uri.parse("mailto:$email")
+        putExtra(Intent.EXTRA_SUBJECT, asunto)
+    }
+    context.startActivity(intent)
 }
 @Preview(showBackground = true)
 @Composable

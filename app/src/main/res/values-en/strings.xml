@@ -5,4 +5,5 @@
     <string name="btnSoporte">Get Support</string>
     <string name="btnVolver">Go Back</string>
     <string name="funcionalidad_no_implementada">Feature not implemented</string>
+    <string name="incidencia_con_filmoteca">Issue with Film Library</string>
 </resources>
