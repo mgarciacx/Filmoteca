@@ -16,7 +16,7 @@ import androidx.navigation.NavController
 import com.campusdigitalfp.filmoteca.R
 
 @Composable
-fun FilmDataScreen(navController: NavController){
+fun FilmDataScreen(navController: NavController, peliculaId :String){
     Column(
         Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
@@ -25,13 +25,14 @@ fun FilmDataScreen(navController: NavController){
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically){
             Text(stringResource(R.string.datosPelicula))
+            Text(peliculaId)
         }
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ){
-            Button(onClick = {navController.navigate("data")}) {Text(stringResource(R.string.peliculaRelacionada)) }
+            Button(onClick = {navController.navigate("data/Película C")}) {Text(stringResource(R.string.peliculaRelacionada)) }
         }
         Row(
             Modifier.fillMaxWidth(),

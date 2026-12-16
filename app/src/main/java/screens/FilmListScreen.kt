@@ -23,10 +23,10 @@ fun FilmListScreen(navController: NavController){
         horizontalAlignment = Alignment.CenterHorizontally)
     {
         Row (Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center){
-            Button(onClick ={navController.navigate("data")} ) {Text(stringResource(R.string.btnPeliculaA)) }
+            Button(onClick ={navController.navigate("data/Pelicula A")} ) {Text(stringResource(R.string.btnPeliculaA)) }
         }
         Row (Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center){
-            Button(onClick ={navController.navigate("data")} ) {Text(stringResource(R.string.btnPeliculaB)) }
+            Button(onClick ={navController.navigate("data/Pelicula B")} ) {Text(stringResource(R.string.btnPeliculaB)) }
         }
         Row (Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center){
             Button (onClick = {navController.navigate("about")}) {Text(stringResource(R.string.acercaDe))} }
