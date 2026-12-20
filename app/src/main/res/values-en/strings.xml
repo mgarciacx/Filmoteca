@@ -18,4 +18,7 @@
     <string name="cancelar">Cancel</string>
     <string name="peliculaEditada">Film Edited</string>
     <string name="listaPeliculas">Film\'s List</string>
+    <string name="jh_titulo">Hunger Games</string>
+    <string name="jh_año">Year: 2021</string>
+    <string name="generoJuvenil">Young</string>
 </resources>

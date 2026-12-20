@@ -18,4 +18,14 @@
     <string name="cancelar">Cancelar</string>
     <string name="peliculaEditada">Película editada</string>
     <string name="listaPeliculas">Lista de pelicula</string>
+    <string name="jh_titulo">Los juegos del hambre</string>
+    <string name="jh_año">Año: 2012</string>
+    <string name="jh_director" translatable="false">Director: Gary Ross</string>
+    <string name="generoScifi" translatable="false">Sci-fi</string>
+    <string name="generoJuvenil">Juvenil</string>
+    <string name="hbo" translatable="false">HBO</string>
+    <string name="amazonPrime" translatable="false">Amazon Prime</string>
+    <string name="movistar" translatable="false">Movistar Plus+</string>
+    <string name="versionExtendida">Versión Extendida</string>
+    <string name="imdb">Ver en IMDB</string>
 </resources>
