@@ -1,5 +1,8 @@
 package screens
 
+
+import android.app.Activity.RESULT_CANCELED
+import android.app.Activity.RESULT_OK
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,14 +34,18 @@ fun FilmEditScreen(navController: NavController){
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ){
-            Button(onClick = {navController.popBackStack()}) {Text(stringResource(R.string.guardar)) }
+            Button(onClick = {cerrarResultado(navController,RESULT_OK)}) {Text(stringResource(R.string.guardar)) }
         }
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ){
-            Button(onClick = {navController.popBackStack()}) {Text(stringResource(R.string.cancelar)) }
+            Button(onClick = {cerrarResultado(navController, RESULT_CANCELED)}) {Text(stringResource(R.string.cancelar)) }
         }
     }
+}
+fun cerrarResultado(navController: NavController, resultado: Int?){
+    navController.previousBackStackEntry?.savedStateHandle?.set("key_result", resultado)
+    navController.popBackStack()
 }

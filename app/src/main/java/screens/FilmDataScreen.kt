@@ -1,13 +1,18 @@
 package screens
 
+
+import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -16,7 +21,11 @@ import androidx.navigation.NavController
 import com.campusdigitalfp.filmoteca.R
 
 @Composable
-fun FilmDataScreen(navController: NavController, peliculaId :String){
+fun FilmDataScreen(
+    navController: NavController,
+    peliculaId: String,
+){
+    val savedStateHandle=navController.currentBackStackEntry?.savedStateHandle
     Column(
         Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
@@ -24,7 +33,26 @@ fun FilmDataScreen(navController: NavController, peliculaId :String){
         Row(Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically){
+
+            if (savedStateHandle!= null){
+                val result by savedStateHandle.getLiveData<Int>("key_result").observeAsState()
+                if(result == Activity.RESULT_OK){
+                    Text(stringResource(R.string.peliculaEditada), fontSize = MaterialTheme.typography.bodySmall.fontSize)
+                }
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ){
             Text(stringResource(R.string.datosPelicula))
+        }
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ){
             Text(peliculaId)
         }
         Row(
