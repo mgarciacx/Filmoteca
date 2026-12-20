@@ -17,4 +17,5 @@
     <string name="guardar">Guardar</string>
     <string name="cancelar">Cancelar</string>
     <string name="peliculaEditada">Película editada</string>
+    <string name="listaPeliculas">Lista de pelicula</string>
 </resources>

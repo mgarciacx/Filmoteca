@@ -16,4 +16,6 @@
     <string name="editandoPelicula">Editing Film</string>
     <string name="guardar">Save</string>
     <string name="cancelar">Cancel</string>
+    <string name="peliculaEditada">Film Edited</string>
+    <string name="listaPeliculas">Film\'s List</string>
 </resources>
