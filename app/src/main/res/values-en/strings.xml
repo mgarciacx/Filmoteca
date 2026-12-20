@@ -21,4 +21,13 @@
     <string name="jh_titulo">Hunger Games</string>
     <string name="jh_año">Year: 2021</string>
     <string name="generoJuvenil">Young</string>
+    <string name="versionExtendida">Extended Version</string>
+    <string name="imdb">Watch on IMDB</string>
+    <string name="descripcionPred_image">Cinema Icon (Default Image)</string>
+    <string name="tomarFoto">Take Picture</string>
+    <string name="seleccionarFoto">Select Image</string>
+    <string name="lblTitulo">Title</string>
+    <string name="lblAnyo">Year</string>
+    <string name="lblIMDB">IMDB Link</string>
+    <string name="lblComentarios">Comments</string>
 </resources>

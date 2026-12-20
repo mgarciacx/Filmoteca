@@ -79,14 +79,14 @@ fun FilmDataScreen(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Column {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Image(
                         painter= painterResource(id= R.drawable.hunger_games),
                         "Cartel de Los juegos del hambre",
                         modifier = Modifier
                             .size(100.dp)
                             .clip(RectangleShape)
-                            .verticalScroll(rememberScrollState())
+
                     )
                 }
                 Column {

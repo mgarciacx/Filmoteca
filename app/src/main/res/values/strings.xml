@@ -28,4 +28,12 @@
     <string name="movistar" translatable="false">Movistar Plus+</string>
     <string name="versionExtendida">Versión Extendida</string>
     <string name="imdb">Ver en IMDB</string>
+    <string name="descripcionPred_image">Icono cine (imagen predefinida)</string>
+    <string name="tomarFoto">Tomar fotografía</string>
+    <string name="seleccionarFoto">Seleccionar una imagen</string>
+    <string name="lblTitulo">Título</string>
+    <string name="lblDirector" translatable="false">Director</string>
+    <string name="lblAnyo">Año</string>
+    <string name="lblIMDB">Enlace a IMDB</string>
+    <string name="lblComentarios">Comentarios</string>
 </resources>
