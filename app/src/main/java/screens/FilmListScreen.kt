@@ -1,7 +1,8 @@
 package screens
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,18 +31,22 @@ import data.Film
 import data.FilmDataSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 
 @Composable
 fun FilmListScreen(navController: NavController) {
+    val isActionMode = remember { mutableStateOf(false) }
+    val selectedFilms = remember {  mutableStateListOf<Film>() }
     Scaffold(
         topBar = {
             BarraSuperiorComun(
@@ -52,6 +57,24 @@ fun FilmListScreen(navController: NavController) {
                     var menuExpanded by remember { mutableStateOf(false) }
                     val tituloPredef=stringResource(R.string.peliculaPredef)
                     val directorPredef=stringResource(R.string.directorPredef)
+
+                    //Botón para eliminar películas
+                    if (isActionMode.value){
+                        IconButton(onClick={
+                            FilmDataSource.films.removeAll(selectedFilms)
+                            selectedFilms.clear()
+                            isActionMode.value=false
+                        }
+
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.Delete,
+                                contentDescription = stringResource(R.string.borrarSeleccion)
+                            )
+                        }
+                    }
+
+                    //Menú con "añadir película" y "acerca de"
                     Box {
                         IconButton(onClick = { menuExpanded = true }) {
                             Icon(
@@ -106,7 +129,29 @@ fun FilmListScreen(navController: NavController) {
                     .fillMaxWidth()
             ) {
                 items(FilmDataSource.films) { film ->
-                    ShowFilm(navController, film)
+                    ShowFilm(
+                        film,
+                        isSelected = selectedFilms.contains(film),
+                        onClick = {
+                            if (isActionMode.value){
+                              if (selectedFilms.contains(film)){
+                                  selectedFilms.remove(film)
+                                  if (selectedFilms.isEmpty()){
+                                      isActionMode.value=false
+                                  }
+                              }else{
+                                  selectedFilms.add(film)
+                              }
+
+                            }else{
+                                navController.navigate("datos/${FilmDataSource.films.indexOf(film)}")
+                            }
+                        },
+                        onLongClick = {
+                            isActionMode.value=true
+                            selectedFilms.add(film)
+                        }
+                        )
                 }
 
             }
@@ -121,16 +166,23 @@ fun FilmListScreen(navController: NavController) {
         }*/}
         }
     }
+    @OptIn(ExperimentalFoundationApi::class)
     @Composable
-    fun ShowFilm(navController: NavController, film: Film) {
+    fun ShowFilm(
+                 film: Film,
+                 isSelected: Boolean,
+                 onClick: () -> Unit,
+                 onLongClick: ()-> Unit
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth()
-                .clickable(onClick = { navController.navigate("datos/${film.id}") }),
+            modifier = Modifier
+                .fillMaxWidth()
+                .combinedClickable(onClick = onClick, onLongClick= onLongClick),
             verticalAlignment = Alignment.CenterVertically
 
         ) {
             Image(
-                painter = painterResource(film.imageResId),
+                painter = painterResource(if(isSelected) R.drawable.selected else film.imageResId),
                 contentDescription = stringResource(R.string.cartelPelicula),
                 modifier = Modifier.padding(9.dp).size(75.dp)
             )

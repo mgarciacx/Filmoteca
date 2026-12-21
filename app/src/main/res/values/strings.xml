@@ -40,4 +40,5 @@
     <string name="añadirPelicula">Añadir pelicula</string>
     <string name="peliculaPredef">Película por defecto</string>
     <string name="directorPredef">Director Desconocido</string>
+    <string name="borrarSeleccion">Borrar películas seleccionadas</string>
 </resources>
