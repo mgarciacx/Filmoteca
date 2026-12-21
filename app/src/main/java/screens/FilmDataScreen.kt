@@ -33,14 +33,21 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
 import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
 import common.BarraSuperiorComun
+import data.Film
+import data.FilmDataSource
 
 @Composable
 fun FilmDataScreen(
     navController: NavController,
-    peliculaId: String,
+    filmId: Int,
 ){
     val savedStateHandle=navController.currentBackStackEntry?.savedStateHandle
     val context=LocalContext.current
+    val generoList=context.resources.getStringArray(R.array.genero_list)
+    val formatoList=context.resources.getStringArray(R.array.formato_list)
+    val film: Film= FilmDataSource.films[filmId]
+
+
     Scaffold(
         topBar = { BarraSuperiorComun(navController, stringResource(R.string.datosPelicula)) },
     ){innerPadding ->
@@ -67,13 +74,7 @@ fun FilmDataScreen(
             ){
                 Text(stringResource(R.string.datosPelicula))
             }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ){
-                Text(peliculaId)
-            }
+
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
@@ -81,8 +82,8 @@ fun FilmDataScreen(
             ){
                 Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                     Image(
-                        painter= painterResource(id= R.drawable.hunger_games),
-                        "Cartel de Los juegos del hambre",
+                        painter= painterResource(id= film.imageResId),
+                        stringResource(R.string.cartelPelicula),
                         modifier = Modifier
                             .size(100.dp)
                             .clip(RectangleShape)
@@ -91,45 +92,39 @@ fun FilmDataScreen(
                 }
                 Column {
                     Text(
-                        text=stringResource(R.string.jh_titulo),
+                        text= film.title.toString(),
                         color=MaterialTheme.colorScheme.primary,
                         fontSize = MaterialTheme.typography.titleMedium.fontSize,
                         modifier = Modifier.padding(bottom = 10.dp)
 
                     )
-                    Text(stringResource(R.string.jh_año))
-                    Text(stringResource(R.string.jh_director))
-                    Text(stringResource(R.string.generoScifi)+", " +stringResource(R.string.generoJuvenil))
-                    Text(stringResource(R.string.hbo)+", "+stringResource(R.string.amazonPrime)+", "+ stringResource(R.string.movistar))
-                    Text(stringResource(R.string.versionExtendida))
+                    Text(film.year.toString())
+                    Text(film.director.toString())
+                    Text(generoList[film.genre])
+                    Text(formatoList[film.format])
+                    Text(film.comments.toString())
                     Button(
                         onClick = {
-                            abrirPaginaWeb("https://www.imdb.com/es-es/title/tt1392170/",
+                            abrirPaginaWeb(film.imdbUrl.toString(),
                                 context)
                         },
                     ){ Text(stringResource(R.string.imdb))}
 
                 }
             }
-            Row(
+          /*  Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ){
                 Button(onClick = {navController.navigate("data/Película C")}) {Text(stringResource(R.string.peliculaRelacionada)) }
-            }
+            }*/
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Button(onClick = {navController.navigate("edit")}) {Text(stringResource(R.string.editarPelicula)) }
-            }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ){
+                Button(onClick = {navController.navigate("edit/$filmId")}) {Text(stringResource(R.string.editarPelicula)) }
                 Button(onClick = {navController.popBackStack("list", true)}) {Text(stringResource(R.string.volverPrincipal)) }
             }
     }
@@ -139,6 +134,6 @@ fun FilmDataScreen(
 @Composable
 fun FilmDataScreenPreview() {
     FilmotecaTheme {
-        FilmDataScreen(rememberNavController(),"Hunger Games")
+        FilmDataScreen(rememberNavController(),0)
     }
 }
