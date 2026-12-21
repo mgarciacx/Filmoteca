@@ -125,7 +125,7 @@ fun FilmDataScreen(
                 verticalAlignment = Alignment.CenterVertically
             ){
                 Button(onClick = {navController.navigate("edit/$filmId")}) {Text(stringResource(R.string.editarPelicula)) }
-                Button(onClick = {navController.popBackStack("list", true)}) {Text(stringResource(R.string.volverPrincipal)) }
+                Button(onClick = {navController.popBackStack("list", false)}) {Text(stringResource(R.string.volverPrincipal)) }
             }
     }
     }

@@ -1,9 +1,10 @@
 package data
 
+import androidx.compose.runtime.mutableStateListOf
 
 
 object FilmDataSource {
-    val films: MutableList<Film> =mutableListOf()
+    val films = mutableStateListOf<Film>()
     init{
         //Harry Potter y la piedra filosofal
         val f1=Film()

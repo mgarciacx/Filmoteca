@@ -1,6 +1,7 @@
 package common
 
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -14,7 +15,13 @@ import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BarraSuperiorComun (navController: NavController, titulo: String, atras: Boolean=true,  onBack: () -> Unit = { navController.popBackStack() }){
+fun BarraSuperiorComun (
+    navController: NavController,
+    titulo: String,
+    atras: Boolean=true,
+    onBack: () -> Unit = { navController.popBackStack() },
+    actions: @Composable RowScope.()->Unit={}
+){
     TopAppBar(
         title={
             Text(text=titulo)
@@ -28,6 +35,7 @@ fun BarraSuperiorComun (navController: NavController, titulo: String, atras: Boo
                      )
                  }
              }
-         }
+         },
+        actions = actions
     )
 }

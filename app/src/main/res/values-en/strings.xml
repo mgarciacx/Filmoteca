@@ -30,4 +30,7 @@
     <string name="lblAnyo">Year</string>
     <string name="lblIMDB">IMDB Link</string>
     <string name="lblComentarios">Comments</string>
+    <string name="añadirPelicula">Add Film</string>
+    <string name="peliculaPredef">Default Film</string>
+    <string name="directorPredef">Unknown Director</string>
 </resources>
