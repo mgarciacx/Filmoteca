@@ -1,6 +1,7 @@
 package screens
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,7 +45,7 @@ fun FilmListScreen(navController: NavController){
                 .weight(1f)
                 .fillMaxWidth()) {
                 items(FilmDataSource.films){film->
-                    ShowFilm(film)
+                    ShowFilm(navController, film)
                 }
 
             }
@@ -60,14 +61,16 @@ fun FilmListScreen(navController: NavController){
     }
 }
 @Composable
-fun ShowFilm(film: Film){
+fun ShowFilm(navController: NavController, film: Film){
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth()
+            .clickable(onClick = {navController.navigate("datos/${film.id}")}),
         verticalAlignment = Alignment.CenterVertically
+
     ){
         Image(
             painter= painterResource(film.imageResId),
-            contentDescription="Cartel de película",
+            contentDescription=stringResource(R.string.cartelPelicula),
             modifier = Modifier.padding(9.dp).size(75.dp)
         )
         Column(modifier = Modifier.weight(1f)){

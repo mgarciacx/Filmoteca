@@ -41,26 +41,44 @@ import androidx.navigation.compose.rememberNavController
 import com.campusdigitalfp.filmoteca.R
 import com.campusdigitalfp.filmoteca.ui.theme.FilmotecaTheme
 import common.BarraSuperiorComun
+import data.FilmDataSource
+
 
 @Composable
-fun FilmEditScreen(navController: NavController){
+fun FilmEditScreen(
+    navController: NavController,
+    filmId:Int,
+){
+    val film= FilmDataSource.films[filmId]
 
-    var imagen by remember { mutableIntStateOf(R.drawable.pred_image) }
-    var titulo by remember{ mutableStateOf("") }
-    var director by remember{ mutableStateOf("") }
-    var anyo by remember { mutableIntStateOf (1997)}
-    var url by remember { mutableStateOf("") }
-    var comentarios by remember { mutableStateOf("") }
+    var imagen by remember { mutableIntStateOf(film.imageResId) }
+    var titulo by remember{ mutableStateOf(film.title ?:"") }
+    var director by remember{ mutableStateOf(film.director ?:"") }
+    var anyo by remember { mutableIntStateOf (film.year)}
+    var url by remember { mutableStateOf(film.imdbUrl ?:"") }
+    var comentarios by remember { mutableStateOf(film.comments ?:"") }
 
     var expandedGenero by remember {mutableStateOf(false)}
-    var genero by remember { mutableIntStateOf(0) }
+    var genero by remember { mutableIntStateOf(film.genre) }
 
     var expandedFormato by remember { mutableStateOf(false) }
-    var formato by remember { mutableIntStateOf(1) }
+    var formato by remember { mutableIntStateOf(film.format) }
 
     val context= LocalContext.current
     val generoList =context.resources.getStringArray(R.array.genero_list).toList()
     val formatoList=context.resources.getStringArray(R.array.formato_list).toList()
+
+    //Guardar las propiedades en la película
+    fun guardar(){
+        film.title=titulo
+        film.director=director
+        film.year =anyo
+        film.imdbUrl=url
+        film.format=formato
+        film.genre=genero
+        film.comments=comentarios
+        film.imageResId=imagen
+    }
 
     Scaffold(
         topBar = { BarraSuperiorComun(navController, titulo = stringResource(R.string.editarPelicula), onBack = { cerrarResultado(navController, RESULT_CANCELED) }) }
@@ -172,16 +190,18 @@ fun FilmEditScreen(navController: NavController){
             )
 
 
+
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Button(onClick = {cerrarResultado(navController,RESULT_OK)}) {Text(stringResource(R.string.guardar)) }
+                Button(onClick = {guardar();cerrarResultado(navController,RESULT_OK)}) {Text(stringResource(R.string.guardar)) }
                 Button(onClick = {cerrarResultado(navController, RESULT_CANCELED)}) {Text(stringResource(R.string.cancelar)) }
             }
         }
     }
+
 }
 fun cerrarResultado(navController: NavController, resultado: Int?){
     navController.previousBackStackEntry?.savedStateHandle?.set("key_result", resultado)
@@ -191,6 +211,6 @@ fun cerrarResultado(navController: NavController, resultado: Int?){
 @Composable
 fun FilmEditScreenPreview() {
     FilmotecaTheme {
-        FilmEditScreen(rememberNavController())
+        FilmEditScreen(rememberNavController(), 2)
     }
 }

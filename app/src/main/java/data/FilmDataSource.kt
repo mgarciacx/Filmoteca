@@ -20,7 +20,7 @@ object FilmDataSource {
 
         //Regreso al futuro
         val f2=Film()
-        f1.id=films.size
+        f2.id=films.size
         f2.title="Regreso al futuro"
         f2.director="Robert Zemeckis"
         f2.imageResId= com.campusdigitalfp.filmoteca.R.drawable.regreso_al_futuro
@@ -33,7 +33,7 @@ object FilmDataSource {
 
         //El rey león
         val f3=Film()
-        f1.id=films.size
+        f3.id=films.size
         f3.title="El rey león"
         f3.director="\"Roger Allers, Rob Minkoff"
         f3.imageResId= com.campusdigitalfp.filmoteca.R.drawable.el_rey_leon
@@ -46,7 +46,7 @@ object FilmDataSource {
 
         //Los juegos del hambre
         val f4=Film()
-        f1.id=films.size
+        f4.id=films.size
         f4.title="Los juegos del hambre"
         f4.director="Gary Ross"
         f4.imageResId= com.campusdigitalfp.filmoteca.R.drawable.hunger_games
