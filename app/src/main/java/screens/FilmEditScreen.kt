@@ -3,6 +3,7 @@ package screens
 
 import android.app.Activity.RESULT_CANCELED
 import android.app.Activity.RESULT_OK
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -49,8 +50,10 @@ fun FilmEditScreen(
     navController: NavController,
     filmId:Int,
 ){
+    //Objecto película
     val film= FilmDataSource.films[filmId]
 
+    //Variables de los TextField
     var imagen by remember { mutableIntStateOf(film.imageResId) }
     var titulo by remember{ mutableStateOf(film.title ?:"") }
     var director by remember{ mutableStateOf(film.director ?:"") }
@@ -58,15 +61,21 @@ fun FilmEditScreen(
     var url by remember { mutableStateOf(film.imdbUrl ?:"") }
     var comentarios by remember { mutableStateOf(film.comments ?:"") }
 
+    //Variables del menú que selecciona el género
     var expandedGenero by remember {mutableStateOf(false)}
     var genero by remember { mutableIntStateOf(film.genre) }
 
+    //Variables del menú que selecciona el formato
     var expandedFormato by remember { mutableStateOf(false) }
     var formato by remember { mutableIntStateOf(film.format) }
 
+    //Lista para los items de los menus
     val context= LocalContext.current
     val generoList =context.resources.getStringArray(R.array.genero_list).toList()
     val formatoList=context.resources.getStringArray(R.array.formato_list).toList()
+
+    //Etiqueta para filtrar en LogCat
+    val tag = "FilmEditScreen"
 
     //Guardar las propiedades en la película
     fun guardar(){
@@ -78,10 +87,12 @@ fun FilmEditScreen(
         film.genre=genero
         film.comments=comentarios
         film.imageResId=imagen
+
+        Log.d(tag, "Campos actualizados")
     }
 
     Scaffold(
-        topBar = { BarraSuperiorComun(navController, titulo = stringResource(R.string.editarPelicula), onBack = { cerrarResultado(navController, RESULT_CANCELED) }) }
+        topBar = { BarraSuperiorComun(navController, titulo = stringResource(R.string.editarPelicula), onBack = { cerrarResultado(navController, RESULT_CANCELED, tag) }) }
     ) { innerPadding->
         Column(
             Modifier.fillMaxSize().padding(innerPadding).verticalScroll(rememberScrollState()),
@@ -97,8 +108,8 @@ fun FilmEditScreen(
                     Modifier.padding(8.dp).size(75.dp)
                 )
 
-                Button(onClick = {}, Modifier.padding(6.dp)){Text(stringResource(R.string.tomarFoto))}
-                Button(onClick = {},  Modifier.padding(6.dp)){Text(stringResource(R.string.seleccionarFoto))}
+                Button(onClick = {Log.i(tag, "Botón sin funcionalidad (tomar fotografía)")}, Modifier.padding(6.dp)){Text(stringResource(R.string.tomarFoto))}
+                Button(onClick = {Log.i(tag, "Botón sin funcionalidad (seleccionar fotografía)")},  Modifier.padding(6.dp)){Text(stringResource(R.string.seleccionarFoto))}
 
             }
 
@@ -196,16 +207,18 @@ fun FilmEditScreen(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ){
-                Button(onClick = {guardar();cerrarResultado(navController,RESULT_OK)}) {Text(stringResource(R.string.guardar)) }
-                Button(onClick = {cerrarResultado(navController, RESULT_CANCELED)}) {Text(stringResource(R.string.cancelar)) }
+                Button(onClick = {guardar();cerrarResultado(navController,RESULT_OK, tag)}) {Text(stringResource(R.string.guardar)) }
+                Button(onClick = {cerrarResultado(navController, RESULT_CANCELED, tag)}) {Text(stringResource(R.string.cancelar)) }
             }
         }
     }
 
 }
-fun cerrarResultado(navController: NavController, resultado: Int?){
+fun cerrarResultado(navController: NavController, resultado: Int?, tag: String){
     navController.previousBackStackEntry?.savedStateHandle?.set("key_result", resultado)
     navController.popBackStack()
+    if (resultado == RESULT_OK) Log.d(tag, "Cambios guardados")
+    else Log.d(tag, "Cambios descartados")
 }
 @Preview(showBackground = true)
 @Composable
