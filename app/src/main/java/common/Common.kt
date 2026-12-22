@@ -26,6 +26,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.campusdigitalfp.filmoteca.R
 
+/**
+ * Implementa una TopAppBar común para todas las pantallas
+ * @param navController el controlador de navegación
+ * @param titulo el nombre de cada pantalla
+ * @param atras controla si aparecen la flecha para volver a atrás y el icono para volver a la principal
+ * @param onBack vuelve hacia atrás con popBackStack()
+ * @param actions implementado en FilmListScreen()
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BarraSuperiorComun (

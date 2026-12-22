@@ -77,7 +77,9 @@ fun FilmEditScreen(
     //Etiqueta para filtrar en LogCat
     val tag = "FilmEditScreen"
 
-    //Guardar las propiedades en la película
+    /**
+     * Actualiza las variables con los datos recogidos en el formulario de edición
+     */
     fun guardar(){
         film.title=titulo
         film.director=director
@@ -214,6 +216,13 @@ fun FilmEditScreen(
     }
 
 }
+
+/**
+ * Cierra la pantalla actual devolviendo una resultado a la anterior.
+ * @param navController controlador de navegación
+ * @param resultado
+ * @param tag etiqueta para Logcat
+ */
 fun cerrarResultado(navController: NavController, resultado: Int?, tag: String){
     navController.previousBackStackEntry?.savedStateHandle?.set("key_result", resultado)
     navController.popBackStack()

@@ -41,11 +41,11 @@ fun FilmDataScreen(
     navController: NavController,
     filmId: Int,
 ){
-    val savedStateHandle=navController.currentBackStackEntry?.savedStateHandle
+    val savedStateHandle=navController.currentBackStackEntry?.savedStateHandle //recupera el resultado de FilmEditScreen()
     val context=LocalContext.current
     val generoList=context.resources.getStringArray(R.array.genero_list)
     val formatoList=context.resources.getStringArray(R.array.formato_list)
-    val film: Film= FilmDataSource.films[filmId]
+    val film: Film= FilmDataSource.films[filmId] //crea la película según el índice que recupera de FilmListScreen()
 
 
     Scaffold(
@@ -112,13 +112,6 @@ fun FilmDataScreen(
 
                 }
             }
-          /*  Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ){
-                Button(onClick = {navController.navigate("data/Película C")}) {Text(stringResource(R.string.peliculaRelacionada)) }
-            }*/
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,

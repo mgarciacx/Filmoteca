@@ -64,12 +64,25 @@ fun AboutScreen(navController: NavController) {
     }
 
 }
+
+/**
+ * Abre la página web
+ * @param url
+ * @param context
+ */
 fun abrirPaginaWeb(url: String, context: Context){
     val intent = Intent(Intent.ACTION_VIEW).apply{
         data = Uri.parse(url)
     }
     context.startActivity(intent)
 }
+
+/**
+ * Manda el email con el asuton
+ * @param context
+ * @param email
+ * @param asunto
+ */
 fun mandarEmail(context: Context, email: String, asunto: String){
     val intent =Intent(Intent.ACTION_SENDTO).apply {
         data= Uri.parse("mailto:$email")

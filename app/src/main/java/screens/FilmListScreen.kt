@@ -49,10 +49,15 @@ fun FilmListScreen(navController: NavController) {
     val selectedFilms = remember {  mutableStateListOf<Film>() }
     Scaffold(
         topBar = {
+
             BarraSuperiorComun(
                 navController,
                 stringResource(R.string.listaPeliculas),
                 false,
+                /**
+                 * "actions" permite añadir iconos a la derecha. Se añade un icono para la eliminación
+                 * de las película y un menú "añadir película" y "acerca de"
+                 */
                 actions = {
                     var menuExpanded by remember { mutableStateOf(false) }
                     val tituloPredef=stringResource(R.string.peliculaPredef)
@@ -144,6 +149,7 @@ fun FilmListScreen(navController: NavController) {
                               }
 
                             }else{
+                                //Se navega por posición en lugar de por id, porque después de borrar dejan de coincidir
                                 navController.navigate("datos/${FilmDataSource.films.indexOf(film)}")
                             }
                         },
@@ -155,17 +161,17 @@ fun FilmListScreen(navController: NavController) {
                 }
 
             }
-            /* Row (Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center){
-                Button(onClick ={navController.navigate("data/Pelicula A")} ) {Text(stringResource(R.string.btnPeliculaA)) }
             }
-            Row (Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center){
-                Button(onClick ={navController.navigate("data/Pelicula B")} ) {Text(stringResource(R.string.btnPeliculaB)) }
-
-            Row (Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center){
-                Button (onClick = {navController.navigate("about")}) {Text(stringResource(R.string.acercaDe))} }
-        }*/}
         }
     }
+
+/**
+ * Muestra los datos de la película
+ * @param film el objeto cuyos datos se muestran
+ * @param isSelected controlador para la eliminación
+ * @param onClick definido en FilmListScreen()
+ * @param onLongClick definido en FilmListScreen()
+ */
     @OptIn(ExperimentalFoundationApi::class)
     @Composable
     fun ShowFilm(
